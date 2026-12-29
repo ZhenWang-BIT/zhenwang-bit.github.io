@@ -8,7 +8,7 @@
  * Paper titles, author lists, and journal names intentionally stay English.
  */
 window.SITE_DATA = {
-	lastUpdated: "2026-09-09",
+	lastUpdated: "2026-12-29",
 	metricChecked: "2026-09-07",
 
 	profile: {
@@ -85,8 +85,28 @@ window.SITE_DATA = {
 
 	publications: [
 		{
-			id: "pi-transformer-charging-2026",
+			id: "fah-net-soh-2027",
 			order: 1,
+			featured: true,
+			type: "journal",
+			theme: "Fleet SOH",
+			title: "Battery state-of-health estimation from fragmented real-world charging records using state-of-charge-aligned Hilbert curve representations",
+			authors: "Zhen Wang, Yiding Li*, Jiayi Sun, Yuening Zhang, Di Wu, Fengwei Liang, Peiwen Yu, Jiuchun Jiang, and Wenwei Wang",
+			venue: "Applied Energy",
+			year: "2027",
+			volume: "431, Part B, 129670",
+			doi: "10.1016/j.apenergy.2026.129670",
+			description: "FAH-Net estimates battery health from a single partial charge by aligning measurements to state of charge and mapping them along a Hilbert curve.",
+			descriptionZh: "FAH-Net 将单次充电片段中的测量值按荷电状态对齐，再沿希尔伯特曲线映射成图，用于估计电池健康状态。",
+			url: "https://www.sciencedirect.com/science/article/abs/pii/S0306261926023263",
+			image: "images/9.png",
+			imageAlt: "Simulated voltage from 35% to 68% state of charge in Hilbert, serpentine and raster layouts. Grey cells mark unobserved positions.",
+			width: 1232,
+			height: 576
+		},
+		{
+			id: "pi-transformer-charging-2026",
+			order: 2,
 			featured: true,
 			type: "journal",
 			theme: "Charging Intelligence",
@@ -106,7 +126,7 @@ window.SITE_DATA = {
 		},
 		{
 			id: "fbg-bearing-fault-2026",
-			order: 2,
+			order: 3,
 			featured: false,
 			type: "journal",
 			theme: "Intelligent Sensing",
@@ -126,7 +146,7 @@ window.SITE_DATA = {
 		},
 		{
 			id: "pouch-cell-layer-quantity-2026",
-			order: 3,
+			order: 4,
 			featured: false,
 			type: "journal",
 			theme: "Smart Batteries",
@@ -146,7 +166,7 @@ window.SITE_DATA = {
 		},
 		{
 			id: "fragmented-charging-soh-2026",
-			order: 4,
+			order: 5,
 			featured: true,
 			type: "journal",
 			theme: "Fleet SOH",
@@ -164,7 +184,7 @@ window.SITE_DATA = {
 		},
 		{
 			id: "smart-battery-monitoring-2026",
-			order: 5,
+			order: 6,
 			featured: true,
 			type: "journal",
 			theme: "Smart Batteries",
@@ -182,7 +202,7 @@ window.SITE_DATA = {
 		},
 		{
 			id: "frequent-itemset-soh-2025",
-			order: 6,
+			order: 7,
 			featured: true,
 			type: "journal",
 			theme: "Fleet SOH",
@@ -200,7 +220,7 @@ window.SITE_DATA = {
 		},
 		{
 			id: "uv-m3tl-2026",
-			order: 7,
+			order: 8,
 			featured: false,
 			type: "preprint",
 			theme: "Multimodal Perception",
@@ -218,7 +238,7 @@ window.SITE_DATA = {
 		},
 		{
 			id: "tem3-learning-2025",
-			order: 8,
+			order: 9,
 			featured: false,
 			type: "conference",
 			theme: "Multimodal Perception",
@@ -237,7 +257,7 @@ window.SITE_DATA = {
 		},
 		{
 			id: "low-sampling-rate-soh-2024",
-			order: 9,
+			order: 10,
 			featured: false,
 			type: "journal",
 			theme: "Fleet SOH",
@@ -255,7 +275,7 @@ window.SITE_DATA = {
 		},
 		{
 			id: "ev-driving-cycle-2022",
-			order: 10,
+			order: 11,
 			featured: false,
 			type: "journal",
 			theme: "Vehicle Data",
@@ -314,6 +334,14 @@ window.SITE_DATA = {
 	],
 
 	news: [
+		{
+			date: "2026-12-29",
+			label: "Dec 29, 2026",
+			labelZh: "2026 年 12 月 29 日",
+			text: "Our Applied Energy paper on FAH-Net is now online. We tested the method on charging records from 305 electric vehicles across three fleets.",
+			textZh: "FAH-Net 论文已在 Applied Energy 上线。我们用三个车队共 305 辆电动汽车的充电记录，检验了从单次充电片段估计电池健康状态的效果。",
+			publicationId: "fah-net-soh-2027"
+		},
 		{
 			date: "2026-09-08",
 			label: "Sep 8, 2026",
