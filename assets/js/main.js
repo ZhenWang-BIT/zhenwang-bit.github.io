@@ -231,6 +231,7 @@
 			'<aside class="publication-venue" aria-label="Publication type">' +
 				'<span class="publication-venue-name">' + escapeHTML(publication.venue) + "</span>" +
 				'<span class="publication-year">' + escapeHTML(publication.year) + "</span>" +
+				volume +
 				'<span class="publication-type-label">' + escapeHTML(t("type." + publication.type)) + "</span>" +
 			"</aside>"
 		);

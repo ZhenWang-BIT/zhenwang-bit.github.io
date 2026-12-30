@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" font-family="Helvetica,Arial,sans-serif" fill="#173850" text-anchor="middle">
+  <title>Incremental state of charge estimation</title>
+  <rect width="480" height="360" fill="#f8fbfb"/>
+  <g font-size="22" font-weight="600">
+    <text x="120" y="42">Voltage</text>
+    <text x="360" y="42">Expansion force</text>
+  </g>
+  <g fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke="#14867e">
+      <path d="M39 98h45m72 0h45"/>
+      <circle cx="120" cy="98" r="36" fill="#d5f1eb"/>
+      <path d="M108 84l12 29 12-29"/>
+    </g>
+    <g stroke="#406aab">
+      <rect x="323" y="65" width="74" height="66" rx="7" fill="#e0ebfa"/>
+      <path d="M313 65v66m94-66v66M313 98h-43m15-13-15 13 15 13M407 98h43m-15-13 15 13-15 13"/>
+    </g>
+    <path stroke="#14867e" d="M120 145v18h89v26m-9-9 9 9 9-9"/>
+    <path stroke="#406aab" d="M360 145v18h-89v26m-9-9 9 9 9-9"/>
+  </g>
+  <rect x="67" y="199" width="346" height="71" rx="9" fill="#173850"/>
+  <g fill="#88ded2">
+    <rect x="103" y="225" width="8" height="19"/>
+    <rect x="118" y="218" width="8" height="33"/>
+    <rect x="133" y="212" width="8" height="45"/>
+  </g>
+  <text x="270" y="243" font-size="26" fill="#fff" font-weight="600">Residual TCN</text>
+  <path d="M240 270v27m-9-9 9 9 9-9" stroke="#173850" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <text x="240" y="337" font-size="30" font-weight="600">ΔSOC</text>
+</svg>

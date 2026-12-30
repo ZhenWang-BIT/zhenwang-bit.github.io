@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" font-family="Helvetica,Arial,sans-serif" fill="#173850" text-anchor="middle">
+  <title>Fiber Bragg grating sensing in batteries</title>
+  <defs>
+    <pattern id="grating" width="16" height="40" patternUnits="userSpaceOnUse">
+      <rect width="7" height="40" fill="#14867e"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="360" fill="#f8fbfb"/>
+  <text x="240" y="41" font-size="24" font-weight="600">Fiber Bragg grating</text>
+  <rect x="24" y="76" width="432" height="62" rx="8" fill="#e0ebfa" stroke="#7d9cbd" stroke-width="2"/>
+  <rect x="24" y="94" width="432" height="26" fill="#b6e5e2"/>
+  <rect x="160" y="94" width="160" height="26" fill="url(#grating)"/>
+  <g stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M43 100h95l-10-8m10 8-10 8" stroke="#406aab"/>
+    <path d="M136 116H45l10-8m-10 8 10 8" stroke="#14867e"/>
+    <path d="M154 139l-31 53m203-53 31 53" stroke="#90a9b5" stroke-dasharray="4 8" stroke-width="2"/>
+    <path d="M68 295h344M68 295V185" stroke="#8299a7" stroke-width="2.5"/>
+    <path d="M72 290h54c49 0 32-106 65-106s16 106 65 106h150" stroke="#406aab" stroke-dasharray="8 7"/>
+    <path d="M72 290h154c49 0 32-106 65-106s16 106 65 106h50" stroke="#14867e" stroke-width="5"/>
+    <path d="M217 209h48l-10-9m10 9-10 9" stroke="#173850"/>
+  </g>
+  <text x="240" y="336" font-size="23" font-weight="600">Reflected wavelength shift</text>
+</svg>

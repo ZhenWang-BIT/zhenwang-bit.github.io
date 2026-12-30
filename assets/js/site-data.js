@@ -219,8 +219,48 @@ window.SITE_DATA = {
 			height: 1095
 		},
 		{
-			id: "uv-m3tl-2026",
+			id: "fiber-optic-soc-2026",
 			order: 8,
+			featured: false,
+			type: "conference",
+			theme: "Smart Batteries",
+			title: "A Fiber Optic Sensing-Based Incremental SOC Estimation Framework for Lithium-Ion Batteries Using a Residual Temporal Convolutional Network",
+			authors: "Fengwei Liang, Yiding Li, Wenwei Wang, Zhen Wang, and Yuening Zhang",
+			venue: "Journal of Physics: Conference Series",
+			year: "2026",
+			volume: "3354 (1), 012057",
+			doi: "10.1088/1742-6596/3354/1/012057",
+			description: "A residual temporal convolutional network combines cell voltage and expansion force to estimate changes in state of charge.",
+			descriptionZh: "将电芯电压与膨胀力输入残差时间卷积网络，估计荷电状态增量。",
+			url: "https://iopscience.iop.org/article/10.1088/1742-6596/3354/1/012057",
+			image: "images/fiber-optic-soc.svg",
+			imageAlt: "Voltage and expansion force feed a residual temporal convolutional network that estimates the change in state of charge.",
+			width: 480,
+			height: 360
+		},
+		{
+			id: "fbg-bms-review-2026",
+			order: 9,
+			featured: false,
+			type: "conference",
+			theme: "Smart Batteries",
+			title: "A Review of FBG Sensors for Battery Management Systems",
+			authors: "Yuening Zhang, Yiding Li, Zhen Wang, Fengwei Liang, Wenwei Wang, and Cheng Lin",
+			venue: "Journal of Physics: Conference Series",
+			year: "2026",
+			volume: "3354 (1), 012016",
+			doi: "10.1088/1742-6596/3354/1/012016",
+			description: "Reviews how fiber Bragg gratings measure strain and temperature inside batteries to support state estimation and early warning of thermal runaway.",
+			descriptionZh: "综述光纤布拉格光栅如何测量电池内部的应变与温度，以及这些信号在电池状态估计和热失控预警中的应用。",
+			url: "https://iopscience.iop.org/article/10.1088/1742-6596/3354/1/012016",
+			image: "images/fbg-bms-review.svg",
+			imageAlt: "A fiber Bragg grating senses temperature and strain through shifts in the reflected wavelength.",
+			width: 480,
+			height: 360
+		},
+		{
+			id: "uv-m3tl-2026",
+			order: 10,
 			featured: false,
 			type: "preprint",
 			theme: "Multimodal Perception",
@@ -238,7 +278,7 @@ window.SITE_DATA = {
 		},
 		{
 			id: "tem3-learning-2025",
-			order: 9,
+			order: 11,
 			featured: false,
 			type: "conference",
 			theme: "Multimodal Perception",
@@ -257,7 +297,7 @@ window.SITE_DATA = {
 		},
 		{
 			id: "low-sampling-rate-soh-2024",
-			order: 10,
+			order: 12,
 			featured: false,
 			type: "journal",
 			theme: "Fleet SOH",
@@ -275,7 +315,7 @@ window.SITE_DATA = {
 		},
 		{
 			id: "ev-driving-cycle-2022",
-			order: 11,
+			order: 13,
 			featured: false,
 			type: "journal",
 			theme: "Vehicle Data",
@@ -341,6 +381,22 @@ window.SITE_DATA = {
 			text: "Our Applied Energy paper on FAH-Net is now online. We tested the method on charging records from 305 electric vehicles across three fleets.",
 			textZh: "FAH-Net 论文已在 Applied Energy 上线。我们用三个车队共 305 辆电动汽车的充电记录，检验了从单次充电片段估计电池健康状态的效果。",
 			publicationId: "fah-net-soh-2027"
+		},
+		{
+			date: "2026-11-01",
+			label: "Nov 2026",
+			labelZh: "2026 年 11 月",
+			text: "Our study of how expansion force complements voltage for SOC estimation appears in Journal of Physics: Conference Series.",
+			textZh: "利用膨胀力和电压估计荷电状态增量的研究发表于 Journal of Physics: Conference Series。",
+			publicationId: "fiber-optic-soc-2026"
+		},
+		{
+			date: "2026-11-01",
+			label: "Nov 2026",
+			labelZh: "2026 年 11 月",
+			text: "Our review of fiber Bragg grating sensors in battery management systems appears in Journal of Physics: Conference Series.",
+			textZh: "光纤布拉格光栅传感器在电池管理系统中的应用综述发表于 Journal of Physics: Conference Series。",
+			publicationId: "fbg-bms-review-2026"
 		},
 		{
 			date: "2026-09-08",
