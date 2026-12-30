@@ -1182,6 +1182,25 @@ html[data-lang="zh"] .news-item { grid-template-columns: 150px minmax(0, 1fr) au
 .featured-paper h2 a:hover { color: var(--glow); }
 .paper-venue-line { color: var(--on-void-2); }
 .featured-image-link { border-color: var(--void-line); background: #fff; }
+.featured-film {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px 12px;
+	position: relative;
+	margin-bottom: 18px;
+	border: 1px solid var(--void-line);
+	background: #070d0b;
+	font-size: 0.82rem;
+}
+.featured-film img { width: 100%; }
+.featured-film a { padding: 10px 14px; color: var(--on-void); text-decoration: none; }
+.featured-film a:hover, .featured-film a:focus-visible { color: var(--glow); }
+/* Extend the film link over the poster, keeping the demo independently clickable. */
+.film-link::before { content: ""; position: absolute; inset: 0; }
+.film-link i { margin-right: 8px; color: var(--glow); }
+.demo-link { position: relative; }
 .featured-description { color: var(--on-void-2); }
 .latest-marker { color: var(--on-void-3); }
 .latest-marker::before { background: var(--glow); box-shadow: 0 0 8px var(--glow); animation: blink 2.2s ease-in-out infinite; }

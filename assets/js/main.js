@@ -141,6 +141,26 @@
 		}).join("");
 	}
 
+	function featuredMedia(publication) {
+		var film = publication.film;
+		if (film && publication.projectUrl) {
+			return (
+				'<div class="featured-film">' +
+					'<img src="' + escapeHTML(film.poster) + '" alt="" width="' + film.width + '" height="' + film.height + '" fetchpriority="high">' +
+					'<a class="film-link" href="' + escapeHTML(publication.projectUrl) + '" target="_blank" rel="noopener">' +
+						'<i class="fas fa-play" aria-hidden="true"></i>' + escapeHTML(t("featured.watch")) + ' · ' + escapeHTML(film.duration) +
+					'</a>' +
+					(publication.demoUrl ? '<a class="demo-link" href="' + escapeHTML(publication.demoUrl) + '" target="_blank" rel="noopener">' + escapeHTML(t("pub.demo")) + ' ↗</a>' : "") +
+				'</div>'
+			);
+		}
+		return (
+			'<a class="featured-image-link" href="' + escapeHTML(publication.url) + '" target="_blank" rel="noopener" aria-label="Open ' + escapeHTML(publication.title) + '">' +
+				'<img src="' + escapeHTML(publication.image) + '" alt="' + escapeHTML(publication.imageAlt) + '" width="' + publication.width + '" height="' + publication.height + '" fetchpriority="high">' +
+			"</a>"
+		);
+	}
+
 	function renderFeaturedPaper() {
 		var container = document.getElementById("featured-paper");
 		var publication = data.publications.filter(function (item) {
@@ -161,9 +181,7 @@
 			"</div>" +
 			"<h2><a href=\"" + escapeHTML(publication.url) + "\" target=\"_blank\" rel=\"noopener\">" + escapeHTML(publication.title) + "</a></h2>" +
 			'<p class="paper-venue-line"><span>' + escapeHTML(publication.venue) + "</span><span>·</span><span>" + escapeHTML(publication.year) + "</span></p>" +
-			'<a class="featured-image-link" href="' + escapeHTML(publication.url) + '" target="_blank" rel="noopener" aria-label="Open ' + escapeHTML(publication.title) + '">' +
-				'<img src="' + escapeHTML(publication.image) + '" alt="' + escapeHTML(publication.imageAlt) + '" width="' + publication.width + '" height="' + publication.height + '" fetchpriority="high">' +
-			"</a>" +
+			featuredMedia(publication) +
 			'<div class="featured-footer">' +
 				"<div>" +
 					'<p class="featured-description">' + escapeHTML(L(publication, "description")) + "</p>" +
@@ -238,12 +256,18 @@
 	}
 
 	function publicationCard(publication, index) {
-		var codeLink = publication.codeUrl
-			? '<a class="paper-link" href="' + escapeHTML(publication.codeUrl) + '" target="_blank" rel="noopener"><span class="fas fa-code" aria-hidden="true"></span>' + escapeHTML(t("pub.code")) + "</a>"
-			: "";
-		var doiLink = publication.doi
-			? '<a class="paper-link" href="https://doi.org/' + escapeHTML(publication.doi) + '" target="_blank" rel="noopener"><span class="fas fa-link" aria-hidden="true"></span>DOI</a>'
-			: "";
+		var links = paperLink(publication, true);
+		function addLink(url, label, icon) {
+			if (url) {
+				links += '<a class="paper-link" href="' + escapeHTML(url) + '" target="_blank" rel="noopener">' +
+					'<span class="' + icon + '" aria-hidden="true"></span>' + escapeHTML(label) + '</a>';
+			}
+		}
+		if (publication.doi) addLink("https://doi.org/" + publication.doi, "DOI", "fas fa-link");
+		addLink(publication.projectUrl, t("pub.project"), "fas fa-globe");
+		addLink(publication.repositoryUrl, "GitHub", "fab fa-github");
+		addLink(publication.bibtexUrl, "BibTeX", "fas fa-quote-left");
+		addLink(publication.codeUrl, t("pub.code"), "fas fa-code");
 
 		return (
 			'<article class="publication-item reveal" data-type="' + escapeHTML(publication.type) + '" style="--i:' + index + '">' +
@@ -255,7 +279,7 @@
 					"<h3><a href=\"" + escapeHTML(publication.url) + "\" target=\"_blank\" rel=\"noopener\">" + escapeHTML(publication.title) + "</a></h3>" +
 					'<p class="publication-description">' + escapeHTML(L(publication, "description")) + "</p>" +
 					'<p class="publication-authors">' + formatAuthors(publication.authors) + "</p>" +
-					'<div class="publication-links">' + paperLink(publication, true) + doiLink + codeLink + "</div>" +
+					'<div class="publication-links">' + links + "</div>" +
 				"</div>" +
 				publicationVenue(publication) +
 			"</article>"
@@ -285,7 +309,7 @@
 		container.innerHTML = data.news.map(function (news, index) {
 			var publication = news.publicationId ? publicationById(news.publicationId) : null;
 			var link = publication
-				? '<a href="' + escapeHTML(publication.url) + '" target="_blank" rel="noopener">' + escapeHTML(t("news.read")) + "</a>"
+				? '<a href="' + escapeHTML(publication.projectUrl || publication.url) + '" target="_blank" rel="noopener">' + escapeHTML(t(publication.projectUrl ? "pub.project" : "news.read")) + "</a>"
 				: "<span></span>";
 			var extraClass = index >= 4 ? " is-extra" : "";
 

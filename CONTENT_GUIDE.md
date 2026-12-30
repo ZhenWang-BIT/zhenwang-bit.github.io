@@ -74,3 +74,6 @@ The header has a 中文 / English toggle. The choice is remembered in the browse
 
 - `volume`: shown under the year in the venue column, e.g. `"181, 124453"`.
 - `doi`: adds a DOI button next to the paper link.
+- `projectUrl` adds a project link to the publication row and directs its news item to the project. The paper title and paper button still use `url`.
+- `repositoryUrl` and `bibtexUrl` add GitHub and BibTeX links. Use `codeUrl` when the repository provides research code.
+- A featured publication with `projectUrl` and a `film` object (`poster`, `width`, `height`, `duration`) uses a linked film poster. Set `demoUrl` for a separate interactive demo link. The archive keeps the original `image`.
