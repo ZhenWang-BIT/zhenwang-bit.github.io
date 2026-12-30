@@ -1194,7 +1194,21 @@ html[data-lang="zh"] .news-item { grid-template-columns: 150px minmax(0, 1fr) au
 	background: #070d0b;
 	font-size: 0.82rem;
 }
-.featured-film img { width: 100%; }
+.featured-film img { width: 100%; object-fit: contain; }
+.preview-toggle {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	width: 34px;
+	height: 34px;
+	border: 1px solid var(--void-line-strong);
+	border-radius: 50%;
+	background: rgba(7, 13, 11, 0.78);
+	color: var(--on-void);
+	font-size: 0.75rem;
+	cursor: pointer;
+}
+.preview-toggle:hover, .preview-toggle:focus-visible { color: var(--glow); border-color: currentColor; }
 .featured-film a { padding: 10px 14px; color: var(--on-void); text-decoration: none; }
 .featured-film a:hover, .featured-film a:focus-visible { color: var(--glow); }
 /* Extend the film link over the poster, keeping the demo independently clickable. */

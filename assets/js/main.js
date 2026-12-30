@@ -141,15 +141,47 @@
 		}).join("");
 	}
 
+	var previewEnabled = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+	function setupPreview(container, film) {
+		var button = container.querySelector(".preview-toggle");
+		var image = container.querySelector(".featured-film img");
+		if (!image) return;
+		if (!film.preview) {
+			image.src = film.poster;
+			return;
+		}
+		image.style.aspectRatio = film.width + " / " + film.height;
+
+		function update() {
+			var label = t(previewEnabled ? "featured.stop" : "featured.play");
+			button.title = label;
+			button.setAttribute("aria-label", label);
+			button.firstElementChild.className = previewEnabled ? "fas fa-pause" : "fas fa-play";
+			image.src = previewEnabled ? film.preview : film.poster;
+		}
+
+		image.addEventListener("error", function () {
+			button.hidden = true;
+			image.src = film.poster;
+		}, { once: true });
+		button.addEventListener("click", function () {
+			previewEnabled = !previewEnabled;
+			update();
+		});
+		update();
+	}
+
 	function featuredMedia(publication) {
 		var film = publication.film;
 		if (film && publication.projectUrl) {
 			return (
 				'<div class="featured-film">' +
-					'<img src="' + escapeHTML(film.poster) + '" alt="" width="' + film.width + '" height="' + film.height + '" fetchpriority="high">' +
+					'<img alt="" width="' + film.width + '" height="' + film.height + '" fetchpriority="high">' +
 					'<a class="film-link" href="' + escapeHTML(publication.projectUrl) + '" target="_blank" rel="noopener">' +
 						'<i class="fas fa-play" aria-hidden="true"></i>' + escapeHTML(t("featured.watch")) + ' · ' + escapeHTML(film.duration) +
 					'</a>' +
+					(film.preview ? '<button type="button" class="preview-toggle"><i aria-hidden="true"></i></button>' : "") +
 					(publication.demoUrl ? '<a class="demo-link" href="' + escapeHTML(publication.demoUrl) + '" target="_blank" rel="noopener">' + escapeHTML(t("pub.demo")) + ' ↗</a>' : "") +
 				'</div>'
 			);
@@ -189,6 +221,7 @@
 				"</div>" +
 				paperLink(publication, false) +
 			"</div>";
+		setupPreview(container, publication.film);
 	}
 
 	function renderJournalSummary() {
