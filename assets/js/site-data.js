@@ -8,7 +8,7 @@
  * Paper titles, author lists, and journal names intentionally stay English.
  */
 window.SITE_DATA = {
-	lastUpdated: "2026-12-29",
+	lastUpdated: "2026-12-31",
 	metricChecked: "2026-09-07",
 
 	profile: {
@@ -125,11 +125,21 @@ window.SITE_DATA = {
 			authors: "Zhen Wang, Yiding Li, Jiayi Sun, Yuening Zhang, Fengwei Liang, Di Wu, Peiwen Yu, and Wenwei Wang*",
 			venue: "Journal of Energy Storage",
 			year: "2026",
-			volume: "181, 124453",
+			volume: "181, Part B, 124453",
 			doi: "10.1016/j.est.2026.124453",
 			description: "Jointly predicts charging-power trajectories and remaining charging time online with a physics-informed Transformer.",
 			descriptionZh: "以物理信息 Transformer 在线联合预测电动汽车充电功率轨迹与剩余充电时间。",
 			url: "https://www.sciencedirect.com/science/article/pii/S2352152X26041174",
+			projectUrl: "https://zhenwang-bit.github.io/ChargeFormer/",
+			demoUrl: "https://zhenwang-bit.github.io/ChargeFormer/#explore",
+			bibtexUrl: "https://zhenwang-bit.github.io/ChargeFormer/citation.bib",
+			film: {
+				poster: "https://zhenwang-bit.github.io/ChargeFormer/assets/cover.png",
+				preview: "https://zhenwang-bit.github.io/ChargeFormer/assets/loop.webp",
+				duration: "1:15",
+				width: 960,
+				height: 540
+			},
 			image: "images/6.png",
 			imageAlt: "Framework of the physics-informed Transformer for charging-power trajectory prediction",
 			width: 1600,
@@ -185,9 +195,21 @@ window.SITE_DATA = {
 			authors: "Zhen Wang, Jiuchun Jiang, Youzhi Song, Di Wu, Fengwei Liang, Yiding Li, and Wenwei Wang",
 			venue: "Applied Energy",
 			year: "2026",
+			volume: "423, 128377",
+			doi: "10.1016/j.apenergy.2026.128377",
 			description: "Estimates battery health from incomplete charging fragments collected in real-world fleets.",
 			descriptionZh: "利用真实车队中不完整的充电片段估计电池健康状态。",
 			url: "https://www.sciencedirect.com/science/article/pii/S0306261926010317",
+			projectUrl: "https://zhenwang-bit.github.io/HG-HLAT/",
+			demoUrl: "https://zhenwang-bit.github.io/HG-HLAT/#explore",
+			bibtexUrl: "https://zhenwang-bit.github.io/HG-HLAT/citation.bib",
+			film: {
+				poster: "https://zhenwang-bit.github.io/HG-HLAT/assets/cover.png",
+				preview: "https://zhenwang-bit.github.io/HG-HLAT/assets/loop.webp",
+				duration: "1:15",
+				width: 960,
+				height: 540
+			},
 			image: "images/5.png",
 			imageAlt: "Graphical overview of fragmented-charging SOH estimation for real-world fleets",
 			width: 2400,
@@ -221,9 +243,21 @@ window.SITE_DATA = {
 			authors: "Zhen Wang, Li Zhao*, Yiding Li, and Wenwei Wang",
 			venue: "Applied Energy",
 			year: "2025",
+			volume: "398, 126416",
+			doi: "10.1016/j.apenergy.2025.126416",
 			description: "Transforms real-time charging patterns into image features for data-efficient SOH estimation.",
 			descriptionZh: "将实时充电模式编码为图像特征，实现数据高效的 SOH 估计。",
 			url: "https://www.sciencedirect.com/science/article/pii/S0306261925011468",
+			projectUrl: "https://zhenwang-bit.github.io/LC-GDAT/",
+			demoUrl: "https://zhenwang-bit.github.io/LC-GDAT/#explore",
+			bibtexUrl: "https://zhenwang-bit.github.io/LC-GDAT/citation.bib",
+			film: {
+				poster: "https://zhenwang-bit.github.io/LC-GDAT/assets/cover.png",
+				preview: "https://zhenwang-bit.github.io/LC-GDAT/assets/loop.webp",
+				duration: "1:15",
+				width: 960,
+				height: 540
+			},
 			image: "images/3.png",
 			imageAlt: "Graphical overview of frequent-itemset image encoding for battery SOH estimation",
 			width: 3812,

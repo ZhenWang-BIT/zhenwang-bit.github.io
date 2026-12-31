@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HG-HLAT — Part of a charge. A picture of health.</title>
+  <meta name="description" content="Follow voltage, current and temperature through histogram encoding. Explore how HG-HLAT estimates battery health from a single charging segment.">
+  <meta name="theme-color" content="#090d11">
+  <link rel="canonical" href="https://zhenwang-bit.github.io/HG-HLAT/">
+  <meta property="og:site_name" content="HG-HLAT">
+  <meta property="og:title" content="Part of a charge. A picture of health.">
+  <meta property="og:description" content="Follow voltage, current and temperature through histogram encoding. Explore how HG-HLAT estimates battery health from a single charging segment.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zhenwang-bit.github.io/HG-HLAT/">
+  <meta property="og:image" content="https://zhenwang-bit.github.io/HG-HLAT/assets/cover.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Three suspended angular fields show separate voltage, current and temperature patterns.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" href="../assets/films/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../assets/films/film.css">
+  <script src="../assets/films/player.js" defer></script>
+  <script src="explore.js" defer></script>
+</head>
+<body class="film-1" style="--accent:#ffad65">
+  <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="down" viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </svg>
+  <a href="#film" class="skip">Skip to film</a>
+  <header class="wrap">
+    <a class="brand" href="#film"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 10L16 3L29 10L16 17Z M3 16L16 23L29 16 M3 22L16 29L29 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>HG-HLAT</a>
+    <span class="journal">Applied Energy</span>
+    <nav aria-label="Main">
+      <a class="explore-link" href="#explore">Explore</a>
+      <a href="#paper">Citation</a>
+      <a class="paper-link" href="https://www.sciencedirect.com/science/article/pii/S0306261926010317">Read paper <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section id="film" class="wrap" aria-labelledby="title">
+      <h1 class="sr" id="title">Part of a charge. A picture of health.</h1>
+      <div class="stage">
+        <video id="player" controls playsinline preload="none" poster="assets/cover.png" aria-label="One Fragment, a silent film with English text and optional subtitles" src="assets/film.mp4">
+          <track label="English" kind="subtitles" srclang="en" src="captions/en.vtt">
+          <track label="简体中文" kind="subtitles" srclang="zh" src="captions/zh.vtt">
+          <a href="assets/film.mp4">Open the film</a>
+        </video>
+        <button class="cover" hidden type="button" aria-label="Play the 75-second film">
+          <img src="assets/cover.png" fetchpriority="high" alt="" width="1280" height="640">
+          <span class="play"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 1 15 8 3 15Z" fill="currentColor"/></svg>Play film <span>01:15</span></span>
+        </button>
+      </div>
+      <div class="toolbar">
+        <span class="film-label"><strong>One Fragment</strong><span>Silent film</span></span>
+        <label class="subs" hidden>Subtitles
+          <select id="language" aria-label="Subtitle language">
+            <option value="">Off</option>
+            <option value="en">English</option>
+            <option value="zh">简体中文</option>
+          </select>
+        </label>
+        <a class="download" href="assets/film.mp4" download="HG-HLAT.mp4" aria-label="Download MP4 video"><svg class="icon" aria-hidden="true"><use href="#down"/></svg><span>MP4</span></a>
+      </div>
+      <nav class="chapters" aria-label="Jump to a film chapter" hidden>
+        <button type="button" data-start="0"><span>00:00</span>Fragment</button>
+        <button type="button" data-start="12"><span>00:12</span>Histogram</button>
+        <button type="button" data-start="26"><span>00:26</span>Angles</button>
+        <button type="button" data-start="42"><span>00:42</span>Image layers</button>
+        <button type="button" data-start="66"><span>01:06</span>Results</button>
+      </nav>
+      <p id="play-error" role="alert" hidden>Playback unavailable. <a href="assets/film.mp4">Open the MP4 directly</a>.</p>
+    </section>
+    <section id="explore" class="wrap section" aria-labelledby="question">
+      <div class="intro">
+        <div>
+          <p class="kicker">Interactive · Synthetic data</p>
+          <h2 id="question">What does a short charging record keep?</h2>
+        </div>
+        <div class="bodycopy">
+          <p>Two drivers can plug in at different charge levels and leave after very different lengths of time. HG-HLAT starts with the distribution of readings in one available segment.</p>
+          <p>Pick a signal and change the width of the fragment. Each sample goes into one of 16 bins. Read across the three panels to see how the trace changes the histogram and how the histogram changes the image.</p>
+        </div>
+      </div>
+      <div class="interactive" hidden>
+        <div class="experiment-head">
+          <div class="readout">Fragment <output id="sample-size" for="length"></output></div>
+          <div class="switches" role="group" aria-label="Signal">
+            <button type="button" data-channel="0" aria-pressed="true">Voltage</button>
+            <button type="button" data-channel="1" aria-pressed="false">Current</button>
+            <button type="button" data-channel="2" aria-pressed="false">Temperature</button>
+            <button type="button" id="reset">Reset</button>
+          </div>
+        </div>
+        <input type="range" min="15" max="143" step="2" id="length" value="61" aria-label="Number of samples in the fragment">
+        <div class="cols plots">
+          <figure class="plot"><canvas width="560" height="560" role="img" aria-label="Simulated signal and the selected fragment"></canvas><figcaption>Trace</figcaption></figure>
+          <figure class="plot"><canvas width="560" height="560" role="img" aria-label="Histogram for the fragment"></canvas><figcaption>Histogram</figcaption></figure>
+          <figure class="plot"><canvas width="560" height="560" role="img" aria-label="Summation angular field of the normalised bin counts"></canvas><figcaption>Angular field</figcaption></figure>
+        </div>
+        <div class="experiment-tail">
+          <span>Bins 7 and 8</span>
+          <output id="pair" for="length"></output>
+        </div>
+        <p class="hint">This simplified example divides each count by the largest count and takes its inverse cosine. Each pixel shows the cosine of two angles added together. Brighter tiles represent larger values. The outlined tile uses bins 7 and 8.</p>
+      </div>
+      <noscript><p class="hint">Enable JavaScript to try the interactive example.</p></noscript>
+      <div class="note">
+        <h3>From a histogram to a health estimate</h3>
+        <p>Histogram-GAF encodes distributions of voltage, current and temperature as image channels. A convolutional encoder extracts local patterns. The Hybrid Latent Attention Transformer alternates low-rank latent attention with full attention, then pools the features to estimate state of health (SOH).</p>
+      </div>
+    </section>
+    <section id="paper" class="study" aria-labelledby="paper-title">
+      <div class="wrap section">
+        <p class="kicker">The study · Applied Energy</p>
+        <h2 id="paper-title"><a href="https://doi.org/10.1016/j.apenergy.2026.128377">Lithium-ion battery state-of-health estimation for fragmented charging segments in real-world fleets</a></h2>
+        <p class="authors">Zhen Wang, Jiuchun Jiang, Youzhi Song, Di Wu, Fengwei Liang, Yiding Li and Wenwei Wang</p>
+        <p class="reference">Volume 423 · November 2026 · Article 128377</p>
+        <div class="actions">
+          <a class="paper-link" href="https://www.sciencedirect.com/science/article/pii/S0306261926010317">Read paper <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <a href="citation.bib" download="Wang-HG-HLAT.bib">BibTeX <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="doi" href="https://doi.org/10.1016/j.apenergy.2026.128377">10.1016/j.apenergy.2026.128377</a>
+        </div>
+        <div class="note">
+          <h3>What the study measured</h3>
+          <div>
+            <p>The laboratory study covered 139 fast-charging cells. The best laboratory test root mean square error was 1.17%.</p>
+          <p>The fleet study used records from 260 electric vehicles. Its test RMSE of 2.00% measures agreement with offline estimates of pack-equivalent SOH. Direct measurements of pack capacity would be needed to establish absolute accuracy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="../">← Zhen Wang</a>
+    <nav aria-label="More research films">
+      <a href="../FAH-Net/">FAH-Net</a>
+      <a href="../ChargeFormer/">ChargeFormer</a>
+      <a href="../LC-GDAT/">LC-GDAT</a>
+    </nav>
+  </footer>
+</body>
+</html>

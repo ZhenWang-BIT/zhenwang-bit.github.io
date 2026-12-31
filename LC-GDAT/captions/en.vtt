@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:05.910
+Vehicles accumulate voltage and charging-capacity
+records over many charging sessions.
+
+00:00:06.180 --> 00:00:11.910
+Can an estimator use patterns that
+recur across a stream of readings?
+
+00:00:12.180 --> 00:00:16.910
+In this example of lossy counting,
+each observation adds one disc to its stack.
+
+00:00:17.180 --> 00:00:21.910
+After the first eight items,
+counters with just one occurrence disappear.
+
+00:00:22.180 --> 00:00:26.910
+A newly tracked item gets an error allowance
+for occurrences the counter might have missed.
+
+00:00:27.180 --> 00:00:33.910
+At each check, remove items whose count
+plus allowance is at most the bucket number.
+
+00:00:34.180 --> 00:00:41.910
+Here three recurring items survive the fourth check.
+The counts are approximate.
+
+00:00:42.180 --> 00:00:48.910
+The method maps frequent patterns into two-dimensional features.
+The pin heights are schematic.
+
+00:00:49.180 --> 00:00:55.910
+The feature extractor tracks voltage and
+charging-capacity patterns in parallel.
+
+00:00:56.180 --> 00:01:00.910
+Two attention branches study the positions
+and the channels in the encoded features.
+
+00:01:01.180 --> 00:01:05.910
+A learned gate lets the branches exchange
+information for the health estimate.
+
+00:01:06.180 --> 00:01:10.210
+The paper reports a lowest laboratory
+SOH estimation error of 0.46%.
+
+00:01:10.480 --> 00:01:14.910
+For 20 electric vehicles observed over about 29 months,
+the reported lowest error was 2.23%.

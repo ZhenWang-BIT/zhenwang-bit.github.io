@@ -288,6 +288,41 @@
 		);
 	}
 
+	function publicationFigure(publication) {
+		var film = publication.projectUrl && publication.film;
+		var link = film ? publication.projectUrl : publication.url;
+		var label = (film ? t("featured.watch") + " · " : "") + publication.title;
+		var preview = film && film.preview ? ' data-preview="' + escapeHTML(film.preview) + '"' : "";
+		return (
+			'<a class="publication-figure" href="' + escapeHTML(link) + '"' + preview + ' target="_blank" rel="noopener" aria-label="' + escapeHTML(label) + '">' +
+				'<img src="' + escapeHTML(publication.image) + '" alt="' + escapeHTML(publication.imageAlt) + '" width="' + publication.width + '" height="' + publication.height + '" loading="lazy">' +
+				(film ? '<span class="film-duration"><i class="fas fa-play" aria-hidden="true"></i>' + escapeHTML(film.duration) + '</span>' : "") +
+			"</a>"
+		);
+	}
+
+	// Keep the paper figure until a visitor chooses to preview the film.
+	function bindArchivePreview(link) {
+		function loadPreview() {
+			if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+				(navigator.connection && navigator.connection.saveData) || link.querySelector(".paper-preview")) return;
+			var preview = new Image();
+			preview.className = "paper-preview";
+			preview.alt = "";
+			preview.onload = function () { preview.classList.add("ready"); };
+			preview.onerror = function () { preview.remove(); };
+			link.appendChild(preview);
+			preview.src = link.dataset.preview;
+		}
+
+		link.addEventListener("pointerenter", function (event) {
+			if (event.pointerType !== "touch") loadPreview();
+		});
+		link.addEventListener("focus", function () {
+			if (link.matches(":focus-visible")) loadPreview();
+		});
+	}
+
 	function publicationCard(publication, index) {
 		var links = paperLink(publication, true);
 		function addLink(url, label, icon) {
@@ -305,9 +340,7 @@
 		return (
 			'<article class="publication-item reveal" data-type="' + escapeHTML(publication.type) + '" style="--i:' + index + '">' +
 				'<span class="publication-index">' + String(index + 1).padStart(2, "0") + "</span>" +
-				'<a class="publication-figure" href="' + escapeHTML(publication.url) + '" target="_blank" rel="noopener" aria-label="Open ' + escapeHTML(publication.title) + '">' +
-					'<img src="' + escapeHTML(publication.image) + '" alt="' + escapeHTML(publication.imageAlt) + '" width="' + publication.width + '" height="' + publication.height + '" loading="lazy">' +
-				"</a>" +
+				publicationFigure(publication) +
 				'<div class="publication-copy">' +
 					"<h3><a href=\"" + escapeHTML(publication.url) + "\" target=\"_blank\" rel=\"noopener\">" + escapeHTML(publication.title) + "</a></h3>" +
 					'<p class="publication-description">' + escapeHTML(L(publication, "description")) + "</p>" +
@@ -334,6 +367,7 @@
 		}
 
 		container.innerHTML = publications.map(publicationCard).join("");
+		container.querySelectorAll("[data-preview]").forEach(bindArchivePreview);
 		revealElements(container.querySelectorAll(".reveal"));
 	}
 

@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:05.910
+A car records voltage,
+current and temperature as its battery charges.
+
+00:00:06.180 --> 00:00:11.910
+If only a fragment is available,
+what can it tell us about battery health?
+
+00:00:12.180 --> 00:00:18.910
+Take the voltage samples from this
+fragment and group them by value.
+
+00:00:19.180 --> 00:00:25.910
+The height of each stack tells us how often
+a voltage range appears in the fragment.
+
+00:00:26.180 --> 00:00:31.910
+Divide a bin count by the tallest count,
+then take the inverse cosine. Here, ten over twelve gives 33.6 degrees.
+
+00:00:32.180 --> 00:00:36.410
+Six over twelve gives 60 degrees.
+A smaller count makes a larger angle.
+
+00:00:36.680 --> 00:00:41.910
+Add the two angles and take the cosine.
+This gives one entry in an illustrative angular field.
+
+00:00:42.180 --> 00:00:48.410
+Every pair of bins now contributes one value to the image.
+
+00:00:48.680 --> 00:00:55.910
+Repeat the encoding for current and temperature
+to form a multichannel representation.
+
+00:00:56.180 --> 00:01:00.910
+After convolutional encoding,
+the Transformer alternates low-rank latent attention with full attention.
+
+00:01:01.180 --> 00:01:05.910
+Attention-weighted pooling combines the
+features for a state-of-health estimate.
+
+00:01:06.180 --> 00:01:10.210
+The best laboratory test RMSE was 1.17%
+in a study of 139 fast-charging cells.
+
+00:01:10.480 --> 00:01:14.910
+Fleet test RMSE was 2.00% against
+offline pack-equivalent SOH proxy labels.

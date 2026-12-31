@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LC-GDAT — What keeps coming back?</title>
+  <meta name="description" content="Explore how lossy counting retains recurring charging patterns and how LC-GDAT uses them to estimate battery health.">
+  <meta name="theme-color" content="#090d11">
+  <link rel="canonical" href="https://zhenwang-bit.github.io/LC-GDAT/">
+  <meta property="og:site_name" content="LC-GDAT">
+  <meta property="og:title" content="What keeps coming back?">
+  <meta property="og:description" content="Explore how lossy counting retains recurring charging patterns and how LC-GDAT uses them to estimate battery health.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zhenwang-bit.github.io/LC-GDAT/">
+  <meta property="og:image" content="https://zhenwang-bit.github.io/LC-GDAT/assets/cover.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Two layers of lavender and orange pins show recurring charging patterns.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" href="../assets/films/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../assets/films/film.css">
+  <script src="../assets/films/player.js" defer></script>
+  <script src="explore.js" defer></script>
+</head>
+<body class="film-2" style="--accent:#d1b2ff">
+  <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="down" viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </svg>
+  <a href="#film" class="skip">Skip to film</a>
+  <header class="wrap">
+    <a class="brand" href="#film"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 25V28H9V25Z M14 17V28H19V17Z M24 8V28H29V8Z M4 18H9 M14 10H19 M24 3H29" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>LC-GDAT</a>
+    <span class="journal">Applied Energy</span>
+    <nav aria-label="Main">
+      <a class="explore-link" href="#explore">Explore</a>
+      <a href="#paper">Citation</a>
+      <a class="paper-link" href="https://www.sciencedirect.com/science/article/pii/S0306261925011468">Read paper <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section id="film" class="wrap" aria-labelledby="title">
+      <h1 class="sr" id="title">What keeps coming back?</h1>
+      <div class="stage">
+        <video id="player" controls playsinline preload="none" poster="assets/cover.png" aria-label="What Repeats, a silent film with English text and optional subtitles" src="assets/film.mp4">
+          <track label="English" kind="subtitles" srclang="en" src="captions/en.vtt">
+          <track label="简体中文" kind="subtitles" srclang="zh" src="captions/zh.vtt">
+          <a href="assets/film.mp4">Open the film</a>
+        </video>
+        <button class="cover" hidden type="button" aria-label="Play the 75-second film">
+          <img src="assets/cover.png" fetchpriority="high" alt="" width="1280" height="640">
+          <span class="play"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 1 15 8 3 15Z" fill="currentColor"/></svg>Play film <span>01:15</span></span>
+        </button>
+      </div>
+      <div class="toolbar">
+        <span class="film-label"><strong>What Repeats</strong><span>Silent film</span></span>
+        <label class="subs" hidden>Subtitles
+          <select id="language" aria-label="Subtitle language">
+            <option value="">Off</option>
+            <option value="en">English</option>
+            <option value="zh">简体中文</option>
+          </select>
+        </label>
+        <a class="download" href="assets/film.mp4" download="LC-GDAT.mp4" aria-label="Download MP4 video"><svg class="icon" aria-hidden="true"><use href="#down"/></svg><span>MP4</span></a>
+      </div>
+      <nav class="chapters" aria-label="Jump to a film chapter" hidden>
+        <button type="button" data-start="0"><span>00:00</span>History</button>
+        <button type="button" data-start="12"><span>00:12</span>Counting</button>
+        <button type="button" data-start="42"><span>00:42</span>Encoding</button>
+        <button type="button" data-start="56"><span>00:56</span>Two views</button>
+        <button type="button" data-start="66"><span>01:06</span>Results</button>
+      </nav>
+      <p id="play-error" role="alert" hidden>Playback unavailable. <a href="assets/film.mp4">Open the MP4 directly</a>.</p>
+    </section>
+    <section id="explore" class="wrap section" aria-labelledby="question">
+      <div class="intro">
+        <div>
+          <p class="kicker">Interactive · Synthetic data</p>
+          <h2 id="question">Which patterns are worth remembering?</h2>
+        </div>
+        <div class="bodycopy">
+          <p>A vehicle can gather years of charging records. LC-GDAT tracks recurring patterns in voltage and charged capacity and turns them into image features for battery health estimation.</p>
+          <p>Step through the 32 items in this example. A letter stands for one possible item. The counter keeps an approximate frequency and checks for infrequent items after every eight arrivals.</p>
+        </div>
+      </div>
+      <div class="interactive" hidden>
+        <div class="experiment-head">
+          <div class="readout">Active counters <output id="active" for="progress"></output></div>
+          <div class="switches">
+            <button type="button" id="reset">Reset</button>
+            <button type="button" id="next">Next item</button>
+            <button type="button" id="group" class="strong">Next check</button>
+          </div>
+        </div>
+        <div class="sequence" aria-label="Stream of 32 items"></div>
+        <div class="stack-frame" role="img" aria-label="Counts retained in memory"></div>
+        <label class="range-label" for="progress">Items read <output id="position" for="progress"></output></label>
+        <input type="range" id="progress" min="0" max="32" value="8" step="1">
+        <div class="experiment-tail">
+          <span id="checkpoint"></span>
+          <output id="change" for="progress"></output>
+        </div>
+        <p class="hint">A new counter starts at one. Its allowance equals the number of groups already completed. At the end of group n, any counter whose count plus allowance is at most n is removed. Drag the slider back one place to see the stacks before a check.</p>
+      </div>
+      <noscript><p class="hint">Enable JavaScript to try the interactive example.</p></noscript>
+      <div class="note">
+        <h3>How the model reads the images</h3>
+        <p>Parallel temporal and spatial lossy counting extracts frequent items. The resulting two-dimensional features go to two attention branches. One considers positions in the image and the other considers channels. A learned gate allows them to exchange information for the state-of-health estimate.</p>
+      </div>
+    </section>
+    <section id="paper" class="study" aria-labelledby="paper-title">
+      <div class="wrap section">
+        <p class="kicker">The study · Applied Energy</p>
+        <h2 id="paper-title"><a href="https://doi.org/10.1016/j.apenergy.2025.126416">A data-efficient method for lithium-ion battery state-of-health estimation based on real-time frequent itemset image encoding</a></h2>
+        <p class="authors">Zhen Wang, Li Zhao, Yiding Li and Wenwei Wang</p>
+        <p class="reference">Volume 398 · November 2025 · Article 126416</p>
+        <div class="actions">
+          <a class="paper-link" href="https://www.sciencedirect.com/science/article/pii/S0306261925011468">Read paper <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <a href="citation.bib" download="Wang-LC-GDAT.bib">BibTeX <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="doi" href="https://doi.org/10.1016/j.apenergy.2025.126416">10.1016/j.apenergy.2025.126416</a>
+        </div>
+        <div class="note">
+          <h3>What the study measured</h3>
+          <div>
+            <p>The laboratory study used 124 batteries. The fleet study covered 20 electric vehicles over approximately 29 months.</p>
+          <p>The paper reports lowest state-of-health estimation errors of 0.46% in the laboratory and 2.23% in the fleet. The small counter above illustrates the counting rule only. The film’s pin arrays are schematic.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="../">← Zhen Wang</a>
+    <nav aria-label="More research films">
+      <a href="../FAH-Net/">FAH-Net</a>
+      <a href="../ChargeFormer/">ChargeFormer</a>
+      <a href="../HG-HLAT/">HG-HLAT</a>
+    </nav>
+  </footer>
+</body>
+</html>

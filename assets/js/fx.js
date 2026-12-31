@@ -131,7 +131,7 @@
 		var r = canvas.getBoundingClientRect();
 		W = Math.max(1, r.width); H = Math.max(1, r.height);
 		canvas.width = W * DPR; canvas.height = H * DPR;
-		canvas.style.width = W + "px"; canvas.style.height = H + "px";
+		// CSS keeps the canvas fluid when the viewport changes orientation.
 		ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 		if (!nodes.length) {
 			for (var i = 0; i < N; i++) {

@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:05.910
+A driver wants to leave at 80% charge.
+How long will the stop take?
+
+00:00:06.180 --> 00:00:11.910
+Even with the same energy left to add,
+a drop in charging power means a longer wait.
+
+00:00:12.180 --> 00:00:18.910
+At 50% state of charge,
+only the readings so far are available.
+
+00:00:19.180 --> 00:00:25.910
+ChargeFormer queries future states of charge
+to predict the rest of the power curve.
+
+00:00:26.180 --> 00:00:31.910
+In this example, a 50 kWh battery needs three
+equal energy steps to go from 50% to 80%.
+
+00:00:32.180 --> 00:00:36.910
+Divide energy by power. At 60 kW,
+5 kWh takes 5 minutes. At 20 kW, it takes 15.
+
+00:00:37.180 --> 00:00:41.910
+The middle step takes 7.5 minutes at 40 kW.
+These are illustrative values.
+
+00:00:42.180 --> 00:00:48.910
+Add the intervals along the forecast curve
+to get a second estimate of the time left.
+
+00:00:49.180 --> 00:00:55.910
+The model also predicts remaining time directly.
+A training penalty discourages disagreement.
+
+00:00:56.180 --> 00:01:00.910
+Each new integer state of charge triggers
+a forecast using the longer charging record.
+
+00:01:01.180 --> 00:01:05.910
+An adaptive power baseline and a
+remaining-time prior guide the two predictions.
+
+00:01:06.180 --> 00:01:10.410
+The study used 20 electric vehicles.
+Power trajectory RMSE was 0.925 ± 0.012 kW.
+
+00:01:10.680 --> 00:01:14.910
+Remaining-time RMSE was 337.6 ± 6.3 seconds.
+Vehicle identities were separated across splits.

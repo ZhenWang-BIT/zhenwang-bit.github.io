@@ -77,3 +77,11 @@ The header has a 中文 / English toggle. The choice is remembered in the browse
 - `projectUrl` adds a project link to the publication row and directs its news item to the project. The paper title and paper button still use `url`.
 - `repositoryUrl` and `bibtexUrl` add GitHub and BibTeX links. Use `codeUrl` when the repository provides research code.
 - A featured publication with `projectUrl` and a `film` object (`poster`, `width`, `height`, `duration`) uses a linked film poster. Set `film.preview` to a looping image and use its dimensions for the linked preview. The poster remains the fallback for reduced motion and load errors. Set `demoUrl` for a separate interactive demo link. The archive keeps the original `image`.
+
+## Research films
+
+The CV hosts ChargeFormer, HG-HLAT and LC-GDAT at their respective directory URLs. Their shared player, font license and styles live in `assets/films/`. Each project owns its interactive example, captions, video, poster, loop and citation. FAH-Net lives in its separate GitHub Pages repository.
+
+For publications with a film, the archive links the figure to the project page. It loads the loop only on pointer hover or keyboard focus, respecting reduced motion and data saving. The paper title and journal link still open the article.
+
+Cloudflare Web Analytics is enabled on the CV and FAH-Net entry pages. In Page views, filter Path by `/` or `/FAH-Net/`. These are page views, independent of movie plays or downloads.

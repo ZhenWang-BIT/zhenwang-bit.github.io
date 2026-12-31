@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChargeFormer — How long until 80%?</title>
+  <meta name="description" content="See how ChargeFormer predicts charging power and remaining time together. Change the power in three steps and watch the minutes add up.">
+  <meta name="theme-color" content="#090d11">
+  <link rel="canonical" href="https://zhenwang-bit.github.io/ChargeFormer/">
+  <meta property="og:site_name" content="ChargeFormer">
+  <meta property="og:title" content="How long until 80%?">
+  <meta property="og:description" content="See how ChargeFormer predicts charging power and remaining time together. Change the power in three steps and watch the minutes add up.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zhenwang-bit.github.io/ChargeFormer/">
+  <meta property="og:image" content="https://zhenwang-bit.github.io/ChargeFormer/assets/cover.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="A cyan hand and a gold hand trace two estimates on a charging clock.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" href="../assets/films/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../assets/films/film.css">
+  <script src="../assets/films/player.js" defer></script>
+  <script src="explore.js" defer></script>
+</head>
+<body class="film-0" style="--accent:#74e2ed">
+  <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="down" viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </svg>
+  <a href="#film" class="skip">Skip to film</a>
+  <header class="wrap">
+    <a class="brand" href="#film"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 3A13 13 0 1 0 29 16M16 7V16L24 21M22 10L27 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>ChargeFormer</a>
+    <span class="journal">Journal of Energy Storage</span>
+    <nav aria-label="Main">
+      <a class="explore-link" href="#explore">Explore</a>
+      <a href="#paper">Citation</a>
+      <a class="paper-link" href="https://www.sciencedirect.com/science/article/pii/S2352152X26041174">Read paper <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section id="film" class="wrap" aria-labelledby="title">
+      <h1 class="sr" id="title">How long until 80%?</h1>
+      <div class="stage">
+        <video id="player" controls playsinline preload="none" poster="assets/cover.png" aria-label="Two Hands, a silent film with English text and optional subtitles" src="assets/film.mp4">
+          <track label="English" kind="subtitles" srclang="en" src="captions/en.vtt">
+          <track label="简体中文" kind="subtitles" srclang="zh" src="captions/zh.vtt">
+          <a href="assets/film.mp4">Open the film</a>
+        </video>
+        <button class="cover" hidden type="button" aria-label="Play the 75-second film">
+          <img src="assets/cover.png" fetchpriority="high" alt="" width="1280" height="640">
+          <span class="play"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 1 15 8 3 15Z" fill="currentColor"/></svg>Play film <span>01:15</span></span>
+        </button>
+      </div>
+      <div class="toolbar">
+        <span class="film-label"><strong>Two Hands</strong><span>Silent film</span></span>
+        <label class="subs" hidden>Subtitles
+          <select id="language" aria-label="Subtitle language">
+            <option value="">Off</option>
+            <option value="en">English</option>
+            <option value="zh">简体中文</option>
+          </select>
+        </label>
+        <a class="download" href="assets/film.mp4" download="ChargeFormer.mp4" aria-label="Download MP4 video"><svg class="icon" aria-hidden="true"><use href="#down"/></svg><span>MP4</span></a>
+      </div>
+      <nav class="chapters" aria-label="Jump to a film chapter" hidden>
+        <button type="button" data-start="0"><span>00:00</span>Time left</button>
+        <button type="button" data-start="12"><span>00:12</span>Power curve</button>
+        <button type="button" data-start="26"><span>00:26</span>Energy steps</button>
+        <button type="button" data-start="42"><span>00:42</span>Two estimates</button>
+        <button type="button" data-start="66"><span>01:06</span>Results</button>
+      </nav>
+      <p id="play-error" role="alert" hidden>Playback unavailable. <a href="assets/film.mp4">Open the MP4 directly</a>.</p>
+    </section>
+    <section id="explore" class="wrap section" aria-labelledby="question">
+      <div class="intro">
+        <div>
+          <p class="kicker">Interactive · Synthetic data</p>
+          <h2 id="question">What happens to the clock when charging slows?</h2>
+        </div>
+        <div class="bodycopy">
+          <p>Imagine a 50 kWh battery at 50% state of charge. You want to leave at 80%. Each ten-point step adds 5 kWh. At 60 kW that takes five minutes. At 20 kW the same step takes fifteen.</p>
+          <p>Change the power for each step below. The blue bars show the power you set. The gold bars show how long each step takes, assuming constant power and no losses.</p>
+        </div>
+      </div>
+      <div class="interactive" hidden>
+        <div class="experiment-head">
+          <div class="readout">Time to 80% <output id="total" for="first middle last"></output></div>
+          <div class="switches">
+            <button id="flat" type="button">Try 60 kW throughout</button>
+            <button id="reset" type="button">Reset</button>
+          </div>
+        </div>
+        <div class="cols">
+          <label><span class="range-label">50–60% <output for="first"></output></span><input type="range" min="10" max="100" step="5" id="first" value="60" aria-label="Power from 50 to 60 percent charge in kilowatts"></label>
+          <label><span class="range-label">60–70% <output for="middle"></output></span><input type="range" min="10" max="100" step="5" id="middle" value="40" aria-label="Power from 60 to 70 percent charge in kilowatts"></label>
+          <label><span class="range-label">70–80% <output for="last"></output></span><input type="range" min="10" max="100" step="5" id="last" value="20" aria-label="Power from 70 to 80 percent charge in kilowatts"></label>
+        </div>
+        <div class="steps"></div>
+        <div class="experiment-tail">
+          <span class="legend-power"><i></i>Power <i></i>Time</span>
+          <output id="sum" for="first middle last"></output>
+        </div>
+        <p class="hint">To get minutes per step, divide 5 kWh by the power in kW and multiply by 60. Full bar lengths represent 100 kW and 30 minutes. The total uses unrounded values.</p>
+      </div>
+      <noscript><p class="hint">Enable JavaScript to try the interactive example.</p></noscript>
+      <div class="note">
+        <h3>Why make two estimates?</h3>
+        <p>ChargeFormer reads the charging record so far and predicts both future power and remaining time. A second estimate comes from integrating along the predicted power curve. During training, a consistency penalty encourages agreement. A time prior and an adaptive power baseline also guide the forecasts.</p>
+      </div>
+    </section>
+    <section id="paper" class="study" aria-labelledby="paper-title">
+      <div class="wrap section">
+        <p class="kicker">The study · Journal of Energy Storage</p>
+        <h2 id="paper-title"><a href="https://doi.org/10.1016/j.est.2026.124453">Physics-informed Transformer for online joint prediction of electric vehicle battery charging-power trajectories and remaining charging time</a></h2>
+        <p class="authors">Zhen Wang, Yiding Li, Jiayi Sun, Yuening Zhang, Fengwei Liang, Di Wu, Peiwen Yu and Wenwei Wang</p>
+        <p class="reference">Volume 181 · Part B · December 2026 · Article 124453</p>
+        <div class="actions">
+          <a class="paper-link" href="https://www.sciencedirect.com/science/article/pii/S2352152X26041174">Read paper <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <a href="citation.bib" download="Wang-ChargeFormer.bib">BibTeX <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="doi" href="https://doi.org/10.1016/j.est.2026.124453">10.1016/j.est.2026.124453</a>
+        </div>
+        <div class="note">
+          <h3>What the study measured</h3>
+          <div>
+            <p>The study used 20 electric vehicles. Training, validation and test sets contained different vehicles. Root mean square error was 0.925 ± 0.012 kW for power and 337.6 ± 6.3 seconds for remaining time.</p>
+          <p>Compared with the backbone alone, the full model reduced these errors by 6.2% and 3.9%, respectively. The calculator above demonstrates the energy balance. It does not run the trained model.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="../">← Zhen Wang</a>
+    <nav aria-label="More research films">
+      <a href="../FAH-Net/">FAH-Net</a>
+      <a href="../HG-HLAT/">HG-HLAT</a>
+      <a href="../LC-GDAT/">LC-GDAT</a>
+    </nav>
+  </footer>
+</body>
+</html>

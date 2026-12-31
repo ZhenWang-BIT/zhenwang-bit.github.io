@@ -1270,3 +1270,34 @@ html[data-lang="zh"] .news-item { grid-template-columns: 150px minmax(0, 1fr) au
 	.latest-marker::before { animation: none; }
 	.hero-halo { display: none; }
 }
+
+/* Archive figures stay visible until an optional film preview is loaded. */
+.publication-figure[data-preview] { align-self: start; }
+.publication-figure[data-preview]::after { display: none; }
+.publication-figure .film-duration {
+	position: absolute;
+	left: 7px;
+	bottom: 7px;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 8px;
+	border-radius: 3px;
+	background: rgba(6, 14, 19, 0.9);
+	color: white;
+	font: 500 11px/1.3 var(--mono);
+}
+.publication-figure .film-duration i { color: var(--glow); font-size: 9px; }
+.publication-figure .paper-preview {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	padding: 0;
+	background: #090d11;
+	opacity: 0;
+	transition: opacity 180ms ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.publication-figure:is(:hover, :focus-visible) .paper-preview.ready { opacity: 1; }
+}
